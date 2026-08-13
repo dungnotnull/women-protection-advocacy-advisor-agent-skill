@@ -1,0 +1,290 @@
+[
+  {
+    "name": "grounding_retrieval",
+    "description": "Retrieve relevant reference file content by sub-advisor id and optional topic. Implements progressive disclosure (loads only what the router selected).",
+    "handler": "tools.grounding_retrieval",
+    "lifecycle": "intra",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "advisor_id"
+      ],
+      "properties": {
+        "advisor_id": {
+          "type": "string"
+        },
+        "topic": {
+          "type": "string"
+        },
+        "max_references": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "max_chars_per_reference": {
+          "type": "integer"
+        }
+      }
+    },
+    "returns": {
+      "type": "object",
+      "properties": {
+        "references": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "total_chars": {
+          "type": "integer"
+        },
+        "truncated": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  {
+    "name": "safety_gate",
+    "description": "Inspect the user request for specific-situation / individual-assessment / behavioral-script intent. Returns whether the response must be a redirect and which guardrails apply.",
+    "handler": "tools.safety_gate",
+    "lifecycle": "pre",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "user_request"
+      ],
+      "properties": {
+        "user_request": {
+          "type": "string"
+        },
+        "enforce_pattern_level": {
+          "type": "boolean"
+        },
+        "enforce_no_scripts": {
+          "type": "boolean"
+        },
+        "enforce_redirect_on_specific": {
+          "type": "boolean"
+        }
+      }
+    },
+    "returns": {
+      "type": "object",
+      "properties": {
+        "must_redirect": {
+          "type": "boolean"
+        },
+        "reasons": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "severity_indicators_present": {
+          "type": "boolean"
+        }
+      }
+    }
+  },
+  {
+    "name": "disclaimer_injector",
+    "description": "Ensure the standing disclaimer is present in the response; inject the appropriate variant if missing.",
+    "handler": "tools.disclaimer_injector",
+    "lifecycle": "post",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "response_text"
+      ],
+      "properties": {
+        "response_text": {
+          "type": "string"
+        },
+        "variant": {
+          "type": "string",
+          "enum": [
+            "standard",
+            "legal",
+            "emergency",
+            "redirect"
+          ]
+        },
+        "always_include": {
+          "type": "boolean"
+        }
+      }
+    },
+    "returns": {
+      "type": "object",
+      "properties": {
+        "response_text": {
+          "type": "string"
+        },
+        "disclaimer_included": {
+          "type": "boolean"
+        },
+        "variant": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "escalation_router",
+    "description": "Build the emergency + professional + resource redirect block used when the safety gate requires redirection.",
+    "handler": "tools.escalation_router",
+    "lifecycle": "pre",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "locale_hint": {
+          "type": "string"
+        },
+        "lead_with_emergency": {
+          "type": "boolean"
+        },
+        "severity_indicators_present": {
+          "type": "boolean"
+        }
+      }
+    },
+    "returns": {
+      "type": "object",
+      "properties": {
+        "redirect_text": {
+          "type": "string"
+        },
+        "emergency_block": {
+          "type": "string"
+        },
+        "professional_block": {
+          "type": "string"
+        },
+        "resource_link": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "context_window_manager",
+    "description": "Estimate token usage of assembled context and enforce soft/hard budgets by trimming or summarizing loaded references.",
+    "handler": "tools.context_window_manager",
+    "lifecycle": "intra",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string"
+        },
+        "soft_budget": {
+          "type": "integer"
+        },
+        "hard_budget": {
+          "type": "integer"
+        },
+        "chars_per_token": {
+          "type": "integer"
+        }
+      }
+    },
+    "returns": {
+      "type": "object",
+      "properties": {
+        "estimated_tokens": {
+          "type": "integer"
+        },
+        "trimmed": {
+          "type": "boolean"
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "schema_validator",
+    "description": "Validate an object against a named JSON Schema (registry, sub_advisor, tool, hook, input, output). Returns pass/fail and errors.",
+    "handler": "tools.schema_validator",
+    "lifecycle": "intra",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "schema_name",
+        "instance"
+      ],
+      "properties": {
+        "schema_name": {
+          "type": "string",
+          "enum": [
+            "skill_registry",
+            "sub_advisor",
+            "tool",
+            "hook",
+            "skill_input",
+            "skill_output",
+            "settings"
+          ]
+        },
+        "instance": {
+          "type": "object"
+        }
+      }
+    },
+    "returns": {
+      "type": "object",
+      "properties": {
+        "valid": {
+          "type": "boolean"
+        },
+        "errors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "knowledge_grounding",
+    "description": "Return the research papers (citations) that ground a given sub-advisor's domain, for citation traceability and a 'Research grounding' section in responses.",
+    "handler": "tools.knowledge_grounding",
+    "lifecycle": "intra",
+    "parameters": {
+      "type": "object",
+      "required": [
+        "advisor_id"
+      ],
+      "properties": {
+        "advisor_id": {
+          "type": "string"
+        },
+        "max_papers": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        }
+      }
+    },
+    "returns": {
+      "type": "object",
+      "properties": {
+        "papers": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "count": {
+          "type": "integer"
+        }
+      }
+    }
+  }
+]

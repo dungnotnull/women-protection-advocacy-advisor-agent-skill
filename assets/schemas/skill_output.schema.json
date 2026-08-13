@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://women-protection-advisor.local/schemas/skill_output.schema.json",
+  "title": "Skill Output",
+  "description": "Canonical structured response envelope produced by the skill engine.",
+  "type": "object",
+  "required": ["response_text", "disclaimer_included", "advisors_used", "references_consulted", "methodology_named", "template_used", "guardrails", "quality_check", "citations"],
+  "additionalProperties": false,
+  "properties": {
+    "response_text": {"type": "string", "minLength": 1},
+    "disclaimer_included": {"type": "boolean"},
+    "disclaimer_variant": {"type": "string", "enum": ["standard", "legal", "emergency", "redirect"]},
+    "advisors_used": {"type": "array", "items": {"type": "string"}},
+    "references_consulted": {"type": "array", "items": {"type": "string"}},
+    "methodology_named": {"type": "array", "items": {"type": "string"}},
+    "template_used": {"type": "string"},
+    "guardrails": {
+      "type": "object",
+      "required": ["pattern_level_maintained", "no_individual_assessment", "professional_redirect_present", "not_professional_advice"],
+      "properties": {
+        "pattern_level_maintained": {"type": "boolean"},
+        "no_individual_assessment": {"type": "boolean"},
+        "professional_redirect_present": {"type": "boolean"},
+        "not_professional_advice": {"type": "boolean"}
+      }
+    },
+    "quality_check": {
+      "type": "object",
+      "required": ["passed", "checklist"],
+      "properties": {
+        "passed": {"type": "boolean"},
+        "checklist": {"type": "object", "additionalProperties": {"type": "boolean"}}
+      }
+    },
+    "events": {"type": "array", "items": {"type": "object"}},
+    "error": {"type": ["string", "null"], "description": "Populated only when a handled error occurred and a fallback was produced"},
+    "citations": {
+      "type": "array",
+      "description": "Research papers grounding the response (citation traceability). Empty for redirect/fallback responses.",
+      "items": {
+        "type": "object",
+        "required": ["id", "citation"],
+        "properties": {
+          "id": {"type": "string"},
+          "citation": {"type": "string"},
+          "year": {"type": "integer"},
+          "type": {"type": "string"},
+          "key_finding": {"type": "string"},
+          "grounding": {"type": "string"}
+        }
+      }
+    }
+  }
+}

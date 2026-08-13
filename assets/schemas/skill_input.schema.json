@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://women-protection-advisor.local/schemas/skill_input.schema.json",
+  "title": "Skill Input",
+  "description": "Canonical request envelope accepted by the skill engine.",
+  "type": "object",
+  "required": ["user_request"],
+  "additionalProperties": false,
+  "properties": {
+    "user_request": {"type": "string", "minLength": 1, "maxLength": 8000},
+    "session_id": {"type": "string"},
+    "context": {"type": "object", "description": "Free-form conversation context object"},
+    "locale_hint": {"type": "string", "description": "Optional locale/region hint, e.g. 'US', 'EU', 'VN'"},
+    "metadata": {"type": "object"}
+  }
+}

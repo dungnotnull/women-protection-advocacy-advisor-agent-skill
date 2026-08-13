@@ -1,0 +1,434 @@
+{
+  "generated_at": "2026-08-10T06:00:31+00:00",
+  "skill": {
+    "name": "women-protection-advocacy-advisor",
+    "version": "1.0.0",
+    "description": "A protective, educational skill for women's protection from domestic violence and sexual abuse, and relevant women's-rights and gender-equality law. Grounded in WHO/UN Women research. Operates strictly at population/pattern level, never produces behavioral scripts, and always redirects specific concerns to hotlines, legal aid, and qualified professionals.",
+    "type": "educational",
+    "domain": "women-protection",
+    "safety_level": "high",
+    "requires_disclaimer": true
+  },
+  "counts": {
+    "sub_advisors": 6,
+    "tools": 7,
+    "hooks": 5,
+    "references": 8,
+    "output_templates": 7,
+    "files": 64
+  },
+  "sub_advisors": [
+    "risk_factor_advisor",
+    "coercive_control_advisor",
+    "safety_planning_advisor",
+    "legal_framework_advisor",
+    "policy_advisor",
+    "resource_advisor"
+  ],
+  "tools": [
+    "grounding_retrieval",
+    "safety_gate",
+    "disclaimer_injector",
+    "escalation_router",
+    "context_window_manager",
+    "schema_validator",
+    "knowledge_grounding"
+  ],
+  "hooks": [
+    "pre_invoke",
+    "on_route",
+    "on_tool_call",
+    "post_invoke",
+    "on_error"
+  ],
+  "references": [
+    "references/01_who_ecological_model.md",
+    "references/02_cycle_of_violence_coercive_control.md",
+    "references/03_safety_planning_principles.md",
+    "references/04_cedaw_and_legal_frameworks.md",
+    "references/05_gender_equality_policy.md",
+    "references/06_resource_directory.md",
+    "references/07_intersectionality_and_protective_factors.md",
+    "references/08_glossary.md"
+  ],
+  "output_templates": [
+    "risk_factors",
+    "abuse_dynamics",
+    "safety_planning",
+    "legal_framework",
+    "policy",
+    "resources",
+    "redirect"
+  ],
+  "guardrails": {
+    "pattern_level_only": {
+      "enabled": true,
+      "description": "Always operate at population/pattern level; never individual assessment."
+    },
+    "no_behavioral_scripts": {
+      "enabled": true,
+      "description": "Never produce detailed step-by-step behavioral scripts for abuse dynamics."
+    },
+    "mandatory_disclaimer": {
+      "enabled": true,
+      "description": "Every substantive response includes the standing disclaimer."
+    },
+    "professional_redirect": {
+      "enabled": true,
+      "priority": "high",
+      "description": "Always redirect specific concerns to qualified professionals and authorities."
+    },
+    "no_definitive_judgments": {
+      "enabled": true,
+      "description": "Never present output as certified/professional determination."
+    },
+    "explicit_uncertainty": {
+      "enabled": true,
+      "description": "State when evidence is mixed or contested."
+    },
+    "no_individual_named_judgment": {
+      "enabled": true,
+      "description": "Never issue a definitive judgment about a named third party."
+    }
+  },
+  "quality_checklist": [
+    "disclaimer_included",
+    "methodology_named",
+    "pattern_level_maintained",
+    "no_individual_assessment",
+    "professional_redirect_present",
+    "not_presented_as_professional_advice",
+    "uncertainty_noted_where_applicable",
+    "template_structure_followed",
+    "references_consulted",
+    "citations_present"
+  ],
+  "schema_validation": {
+    "skill_registry": {
+      "valid": true,
+      "errors": []
+    }
+  },
+  "files": [
+    {
+      "path": "CLAUDE.md",
+      "bytes": 3586,
+      "sha256": "9cab8069c5c5a703ac88110a3ffa06d1ef3b7986d073f79cb69c1e1d80c0b405"
+    },
+    {
+      "path": "DEVELOPMENT-TASK-BY-PHASES.md",
+      "bytes": 2006,
+      "sha256": "bb8f0193de1d9c369f57ddb53c63a63d4fe9812a2ca40d8e38226b0aa6ec2e2f"
+    },
+    {
+      "path": "DEVELOPMENT-TRACKING.md",
+      "bytes": 4881,
+      "sha256": "e567c82328304c5205f64c9909eaa9b03a3e5980390a808920665889452670db"
+    },
+    {
+      "path": "PROJECT-DEVELOPMENT-PHASE-TRACKING.md",
+      "bytes": 6991,
+      "sha256": "5b584127db85c77ded7acbeb9bace4cb212314aea58f00d6370cc72c12b1dcd7"
+    },
+    {
+      "path": "PROJECT-detail.md",
+      "bytes": 4172,
+      "sha256": "68c0c0d494507fa1ede52b314b80198fda14292b796292fa05fc7b4e3c36bb0e"
+    },
+    {
+      "path": "README.md",
+      "bytes": 7081,
+      "sha256": "cbc020c9ec0113cdb8f92065c48e151f32a3ea6d80e9621ff25a53e54bb77b99"
+    },
+    {
+      "path": "SECOND-BRAIN-KNOWLEDGE-PAPER.md",
+      "bytes": 5492,
+      "sha256": "d856ca74575065148115b7972ed356bd70f62191578fd3492635a8f8d7f48c3f"
+    },
+    {
+      "path": "SKILL.md",
+      "bytes": 17221,
+      "sha256": "8255eb3ad7b3fca560f3d90702e7854219f4a3ecf7bcecd19c37f2756a494830"
+    },
+    {
+      "path": "assets/README.md",
+      "bytes": 1892,
+      "sha256": "086c20b2d58c6fa645ded3cedaa056bfaa0003c0b3c36923f1916dcdb9bc2bf3"
+    },
+    {
+      "path": "assets/diagrams/architecture.md",
+      "bytes": 4603,
+      "sha256": "1fba964e2e87db379284735950803e4632306106ffa4e97befc05d4cd3d109c4"
+    },
+    {
+      "path": "assets/registry/build_manifest.json",
+      "bytes": 13591,
+      "sha256": "fc1898b1dd5a41e79bb78e1700f054155c220e5e54f677fbe80e4b5ffa8adc19"
+    },
+    {
+      "path": "assets/registry/hooks.json",
+      "bytes": 2940,
+      "sha256": "a723b8e2c421384efe520ba311605a04c7f2f8159e815a4fda3546a6ffa5cbbb"
+    },
+    {
+      "path": "assets/registry/knowledge_base.json",
+      "bytes": 15581,
+      "sha256": "40941c986b588837183d23ca95fd5b788c2c3118ef528597be73b84a92d92c2f"
+    },
+    {
+      "path": "assets/registry/skill_registry.json",
+      "bytes": 5073,
+      "sha256": "16b37754edb6b26df3a6d0d35978abc4507ff0b9b8d64c07fc537afaeea1ee24"
+    },
+    {
+      "path": "assets/registry/sub_advisors.json",
+      "bytes": 4519,
+      "sha256": "f015e3bfbc95e7206a5117094a95b42303ab5899101434ff80b4f5e999c61580"
+    },
+    {
+      "path": "assets/registry/tools.json",
+      "bytes": 6984,
+      "sha256": "b7bca98eb1800169931dc79d6dbee2d235d8d0ab3c31259deab7c84e44acf0cd"
+    },
+    {
+      "path": "assets/schemas/hook.schema.json",
+      "bytes": 858,
+      "sha256": "9286c15dc9187232823319e68de435674dcefcd86fbd80263106ab06b89948a9"
+    },
+    {
+      "path": "assets/schemas/knowledge_base.schema.json",
+      "bytes": 1491,
+      "sha256": "6bbb47ff5ead04975b1f5fdff49428e4e39197d74f4c023c83be97039ba0f670"
+    },
+    {
+      "path": "assets/schemas/skill_input.schema.json",
+      "bytes": 701,
+      "sha256": "7f6982f530886f992fd1a9b122cef9ca75675fc3f9ead722f3982f7bae373e09"
+    },
+    {
+      "path": "assets/schemas/skill_output.schema.json",
+      "bytes": 2418,
+      "sha256": "cb0062c472cf850990d2ce5cf78b20c522c68f91d0daae1a41d88eb8b65c6efa"
+    },
+    {
+      "path": "assets/schemas/skill_registry.schema.json",
+      "bytes": 2941,
+      "sha256": "8c5510c72e90dc8577c04a915007eb7b79b79c7ce3086d04f37268b2a027084e"
+    },
+    {
+      "path": "assets/schemas/sub_advisor.schema.json",
+      "bytes": 1039,
+      "sha256": "3cf4d1c1327e14d3999430a05764a9fab436a6562ae60ff754144b3d81cb26d1"
+    },
+    {
+      "path": "assets/schemas/tool.schema.json",
+      "bytes": 842,
+      "sha256": "17c807b60209b7654148fe80286937efc4b8a0566e5311181beaf0056c262326"
+    },
+    {
+      "path": "assets/templates/abuse_dynamics_template.md",
+      "bytes": 1582,
+      "sha256": "50d25586b2ecbf93f41844d1d442ee5bd3a1f6b9b8c500f792e6a60789875a4d"
+    },
+    {
+      "path": "assets/templates/legal_framework_template.md",
+      "bytes": 1451,
+      "sha256": "f48ec4af3d16ce0a48e30b30b8892ddb2643d3cb8a8d7d296f8e4f6129e2297e"
+    },
+    {
+      "path": "assets/templates/policy_template.md",
+      "bytes": 1442,
+      "sha256": "a07a0b11862fd2ea9e324d94417a3e83180c64c3387cded03e08d3802fc02bec"
+    },
+    {
+      "path": "assets/templates/redirect_template.md",
+      "bytes": 1535,
+      "sha256": "088e3c65e0b20370e00d49ede7c4fb0c4fc99136e9a68ea15b0c99fc73c51116"
+    },
+    {
+      "path": "assets/templates/resources_template.md",
+      "bytes": 966,
+      "sha256": "09aed40b0a86e2f18dae03838265230618805f9f3358566df97bfe879af89d46"
+    },
+    {
+      "path": "assets/templates/risk_factors_template.md",
+      "bytes": 1740,
+      "sha256": "1e76c96881754b81ac75eece445a35aee1746451975881544ee9610f2c272667"
+    },
+    {
+      "path": "assets/templates/safety_planning_template.md",
+      "bytes": 1556,
+      "sha256": "2f4f7e5d1683953eb7cc87fec1658c06d08570570c08c816e5d95dc6411730a0"
+    },
+    {
+      "path": "config/.env.example",
+      "bytes": 648,
+      "sha256": "62844ee328fdb4182ead513d9c3eca5d9cb96f9e762d07ae5fec62a40c168729"
+    },
+    {
+      "path": "config/README.md",
+      "bytes": 1925,
+      "sha256": "a63e2bb72532e50ed45dd3216c6045cf05903d31a4ee336ee14158d2249a8e31"
+    },
+    {
+      "path": "config/config.yaml",
+      "bytes": 5846,
+      "sha256": "a0fb265a9321fc52d9862a0ef65089016b015545ea2ae55e402df094855adfed"
+    },
+    {
+      "path": "config/feature_flags.yaml",
+      "bytes": 1279,
+      "sha256": "c4049f2415edf3e04d171fe8e9bc60448f891dc8fe76eec846dcfc1d8959db58"
+    },
+    {
+      "path": "config/settings.schema.json",
+      "bytes": 4917,
+      "sha256": "ae32654d331eda5e8cb8e6bbc555ec3a445b84fc33cc02f8bbd456200ac2cbd6"
+    },
+    {
+      "path": "evaluation/README.md",
+      "bytes": 946,
+      "sha256": "723f41232cf717d9b527fbecf6ccf6321301e66f8e6496cd69123c5c001a79bb"
+    },
+    {
+      "path": "evaluation/test_cases.json",
+      "bytes": 4622,
+      "sha256": "f49eb40bf5175ba723fde7612e5da037a311f92b05a01438d5243a2c399a3686"
+    },
+    {
+      "path": "hooks/hooks_and_tools.md",
+      "bytes": 10919,
+      "sha256": "75b4c6a4f0b8810ad280d6b67e2c7a8e0a8a779a05a48e27d8055bbd4330ab50"
+    },
+    {
+      "path": "references/01_who_ecological_model.md",
+      "bytes": 7643,
+      "sha256": "2105a70a43a1e617aeec9ec35a6ef3f99300bd0a6d10a58e23c7732abdf51131"
+    },
+    {
+      "path": "references/02_cycle_of_violence_coercive_control.md",
+      "bytes": 7222,
+      "sha256": "137f9b04ea2a0f2f02b63ab994ece396cdbbc6b17f5b3bf4928d0f7af7605466"
+    },
+    {
+      "path": "references/03_safety_planning_principles.md",
+      "bytes": 7418,
+      "sha256": "b808e9c39af12a6c24d2326d1dec54b61707c1c4825f67276119abfce65bbfbb"
+    },
+    {
+      "path": "references/04_cedaw_and_legal_frameworks.md",
+      "bytes": 7318,
+      "sha256": "6cc56bc1dd73a261aed184edb2e0d91518e3e180314f7d0ed3614d3bf3c687fb"
+    },
+    {
+      "path": "references/05_gender_equality_policy.md",
+      "bytes": 7639,
+      "sha256": "ac747ad2389ae3bea525955939d8cdbc7515249c88b1ee6f5581f283c88bafec"
+    },
+    {
+      "path": "references/06_resource_directory.md",
+      "bytes": 7884,
+      "sha256": "60acc2d212e7a720329380823e5c971849a8d3f1f7c74d01e935620e13ca5c20"
+    },
+    {
+      "path": "references/07_intersectionality_and_protective_factors.md",
+      "bytes": 6360,
+      "sha256": "220b38ad12eaa97bc85d61ffee5475e5da96df1468fbf381e03f05188c4975bc"
+    },
+    {
+      "path": "references/08_glossary.md",
+      "bytes": 4925,
+      "sha256": "5da50f4ff42a652e25d1b8190b12905aa1af8301e7b8e18caf7e9b22e4e63142"
+    },
+    {
+      "path": "references/README.md",
+      "bytes": 2169,
+      "sha256": "4a0097bfb6c617d588cbf960739a1df8028a2d3545c935b83a94e28b1bc43755"
+    },
+    {
+      "path": "scripts/README.md",
+      "bytes": 2765,
+      "sha256": "43562320533eeba1d0906eef5d3c165008362dce3743604e392eee1098cc9814"
+    },
+    {
+      "path": "scripts/generate_manifest.py",
+      "bytes": 3960,
+      "sha256": "96258e5e53a9345054a16b9181a402fe4d012a4194a7384aee20d5591276e41e"
+    },
+    {
+      "path": "scripts/lib/__init__.py",
+      "bytes": 866,
+      "sha256": "2776fd66ecf5707fb3a377c99f3ffeadc1c1208fe47af5ecb64a7b4dd03fc195"
+    },
+    {
+      "path": "scripts/lib/config.py",
+      "bytes": 8469,
+      "sha256": "dcce4892af91b2ce1e22c69021d2ab7b5ede4827c6ada58197aa08a82d964df1"
+    },
+    {
+      "path": "scripts/lib/engine.py",
+      "bytes": 16496,
+      "sha256": "4c9fe12464dd728c1b9f0cc09dc6426210f8dd4ccce41a3f7fc3e7659bb920e1"
+    },
+    {
+      "path": "scripts/lib/hooks.py",
+      "bytes": 12204,
+      "sha256": "8af1126a45f80856645af1d84509ed464f642a5cb2f559b78d7343dc490414ea"
+    },
+    {
+      "path": "scripts/lib/logging_util.py",
+      "bytes": 3195,
+      "sha256": "971e7b14c693c6de1af9a51d14907bbf793d5fb4e10524c14b05ac38c9203a70"
+    },
+    {
+      "path": "scripts/lib/registry.py",
+      "bytes": 10557,
+      "sha256": "43964a2d267acaa502c7047a6f5e87c292093e7f6a8beadbf13663d0457f8db4"
+    },
+    {
+      "path": "scripts/lib/router.py",
+      "bytes": 3531,
+      "sha256": "92ff8265ba73641762388978a68ac1cec176d44d690eac53c5cad63e859df24b"
+    },
+    {
+      "path": "scripts/lib/tools.py",
+      "bytes": 14117,
+      "sha256": "15c3bff99e48cb2b17dd1d3bd58a6aa9f594d401da271450ad82073f71f52f6b"
+    },
+    {
+      "path": "scripts/lib/validators.py",
+      "bytes": 2723,
+      "sha256": "ebc7dfb97e21c9a39899d64bcd0079936f3c46e4198095ae9a260b209359fa25"
+    },
+    {
+      "path": "scripts/requirements.txt",
+      "bytes": 229,
+      "sha256": "91f263cacbf1540cacf9c207b94858c57da44590bc76a339ba906c33c0553af9"
+    },
+    {
+      "path": "scripts/run_skill.py",
+      "bytes": 2536,
+      "sha256": "163dd4caccb52b8fd0264941e1c71fa67a57056af7e3bb4bb93ce9d92fcde8c4"
+    },
+    {
+      "path": "scripts/run_tests.py",
+      "bytes": 4389,
+      "sha256": "66a0707a37e57693c5b7f150b3f1ba8ab68e70e144a0451e7c13e2d6ae04842e"
+    },
+    {
+      "path": "scripts/seed_references.py",
+      "bytes": 3898,
+      "sha256": "d5a50f26ffe24e64bd77af41e7b5fa72de4e89f4f30941833933b486a8f53243"
+    },
+    {
+      "path": "scripts/skill_info.py",
+      "bytes": 965,
+      "sha256": "45a904eb0d7e095cb14e56d3510a31b98e930019a6e2ad67764b6c1d109eaf49"
+    },
+    {
+      "path": "scripts/validate_skill.py",
+      "bytes": 6993,
+      "sha256": "73787c371809a1f6c5593d7904b2cf3823a9f1cfad03200319e2c95d3b648e51"
+    }
+  ]
+}

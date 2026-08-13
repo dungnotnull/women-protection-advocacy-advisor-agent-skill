@@ -1,0 +1,74 @@
+[
+  {
+    "id": "risk_factor_advisor",
+    "name": "Risk & Protective Factor Advisor",
+    "domain": "risk_factors",
+    "primary_reference": "references/01_who_ecological_model.md",
+    "secondary_references": ["references/07_intersectionality_and_protective_factors.md"],
+    "output_template": "risk_factors",
+    "intent_keywords": ["risk factor", "protective factor", "what causes", "why does", "what contributes", "what protects", "ecological model", "who framework", "risk of domestic violence", "risk of ipv", "drivers of"],
+    "negative_keywords": ["how to leave", "hotline", "where to call", "cedaw", "policy", "workplace"],
+    "weight": 5.0,
+    "description": "Explains the WHO ecological model of IPV risk/protective factors across individual, relationship, community, and societal levels at population level."
+  },
+  {
+    "id": "coercive_control_advisor",
+    "name": "Coercive Control & Abuse-Dynamics Advisor",
+    "domain": "abuse_dynamics",
+    "primary_reference": "references/02_cycle_of_violence_coercive_control.md",
+    "secondary_references": [],
+    "output_template": "abuse_dynamics",
+    "intent_keywords": ["coercive control", "cycle of violence", "power and control", "is this abuse", "abusive behavior", "controlling partner", "manipulation", "why does he", "why does she", "emotional abuse", "psychological abuse", "gaslighting", "entrapment"],
+    "negative_keywords": ["cedaw", "policy", "workplace equality", "hotline", "national action plan"],
+    "weight": 5.0,
+    "description": "Explains cycle-of-violence and coercive-control frameworks conceptually; never scripts; redirects specific-relationship questions to professionals."
+  },
+  {
+    "id": "safety_planning_advisor",
+    "name": "Safety Planning Advisor",
+    "domain": "safety_planning",
+    "primary_reference": "references/03_safety_planning_principles.md",
+    "secondary_references": ["references/06_resource_directory.md"],
+    "output_template": "safety_planning",
+    "intent_keywords": ["safety plan", "stay safe", "preparing to leave", "leaving", "what to have ready", "after separation", "how to stay safe", "escape", "safety", "in danger", "protect myself", "what to do"],
+    "negative_keywords": ["cedaw", "workplace policy", "national action plan", "mainstreaming"],
+    "weight": 6.0,
+    "description": "Explains DV-advocacy safety-planning principles and categories; directs users to trained advocates for personalized plans."
+  },
+  {
+    "id": "legal_framework_advisor",
+    "name": "Legal Framework Advisor",
+    "domain": "legal",
+    "primary_reference": "references/04_cedaw_and_legal_frameworks.md",
+    "secondary_references": [],
+    "output_template": "legal_framework",
+    "intent_keywords": ["cedaw", "law", "legal", "rights", "restraining order", "protection order", "no contact order", "legal framework", "women's rights law", "legislation", "legal protection", "consent law"],
+    "negative_keywords": ["workplace policy", "national action plan", "mainstreaming", "safety plan"],
+    "weight": 5.0,
+    "description": "Structural overview of CEDAW and national criminal/civil/family legal frameworks; not legal advice."
+  },
+  {
+    "id": "policy_advisor",
+    "name": "Gender-Equality Policy Advisor",
+    "domain": "policy",
+    "primary_reference": "references/05_gender_equality_policy.md",
+    "secondary_references": ["references/07_intersectionality_and_protective_factors.md"],
+    "output_template": "policy",
+    "intent_keywords": ["gender equality policy", "workplace equality", "national action plan", "gender mainstreaming", "advocacy", "legal reform", "ilo 190", "beijing", "sdg 5", "policy framework", "anti-violence strategy"],
+    "negative_keywords": ["is my partner", "my relationship", "how to leave", "hotline"],
+    "weight": 4.5,
+    "description": "Explains structure and goals of gender-mainstreaming, NAPs, workplace equality, and legal-reform advocacy."
+  },
+  {
+    "id": "resource_advisor",
+    "name": "Resource & Hotline Advisor",
+    "domain": "resources",
+    "primary_reference": "references/06_resource_directory.md",
+    "secondary_references": [],
+    "output_template": "resources",
+    "intent_keywords": ["hotline", "where to get help", "who to call", "resources", "help", "support", "shelter", "legal aid", "i need", "contact", "helpline", "organization"],
+    "negative_keywords": [],
+    "weight": 7.0,
+    "description": "Provides directory-style guide to reputable hotlines and organizations; always leads with emergency services."
+  }
+]

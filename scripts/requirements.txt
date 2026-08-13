@@ -1,0 +1,7 @@
+# Runtime dependencies for the Women's Protection & Legal Advocacy Advisor engine.
+# Python 3.10+ is required (uses `match`-free modern typing; tested on 3.11).
+
+PyYAML>=6.0
+jsonschema>=4.18
+# Dev / test (optional):
+# pytest>=7.4

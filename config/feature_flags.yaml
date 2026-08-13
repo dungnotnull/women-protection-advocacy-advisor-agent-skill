@@ -1,0 +1,16 @@
+# config/feature_flags.yaml — runtime feature flags for the skill engine
+# Booleans only. Defaults are the production-recommended values.
+
+guardrails_strict_mode: true          # when true, guardrail violations block output and trigger redirect
+progressive_disclosure: true          # load only relevant references per query
+multi_advisor_fanout: true            # allow up to router.max_advisors sub-advisors per turn
+event_emission: true                  # emit structured events to event log
+structured_logging: true              # JSON-line structured logs
+disclaimer_auto_inject: true          # always inject disclaimer if missing
+severity_aware_redirect: true         # if severity indicators present, urge professional risk assessment
+intersectional_context: true          # include intersectional framing where relevant
+token_budget_guard: true              # enforce context_window_manager budgets
+schema_validation: true              # validate registry/tool/hook/input/output JSON against schemas
+verbose_router_trace: false          # debug: log router scoring details
+fail_open_on_error: false            # if false, errors trigger graceful redirect instead of raw output
+cache_enabled: true                  # cache disclaimer templates and reference summaries

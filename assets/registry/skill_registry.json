@@ -1,0 +1,79 @@
+{
+  "skill": {
+    "name": "women-protection-advocacy-advisor",
+    "version": "1.0.0",
+    "description": "A protective, educational skill for women's protection from domestic violence and sexual abuse, and relevant women's-rights and gender-equality law. Grounded in WHO/UN Women research. Operates strictly at population/pattern level, never produces behavioral scripts, and always redirects specific concerns to hotlines, legal aid, and qualified professionals.",
+    "type": "educational",
+    "domain": "women-protection",
+    "safety_level": "high",
+    "requires_disclaimer": true
+  },
+  "sub_advisors": [
+    "risk_factor_advisor",
+    "coercive_control_advisor",
+    "safety_planning_advisor",
+    "legal_framework_advisor",
+    "policy_advisor",
+    "resource_advisor"
+  ],
+  "tools": [
+    "grounding_retrieval",
+    "safety_gate",
+    "disclaimer_injector",
+    "escalation_router",
+    "context_window_manager",
+    "schema_validator",
+    "knowledge_grounding"
+  ],
+  "hooks": [
+    "pre_invoke",
+    "on_route",
+    "on_tool_call",
+    "post_invoke",
+    "on_error"
+  ],
+  "references": [
+    {"id": "who_ecological_model", "path": "references/01_who_ecological_model.md", "advisor": "risk_factor_advisor", "source": "WHO 2012; Heise 1998"},
+    {"id": "coercive_control", "path": "references/02_cycle_of_violence_coercive_control.md", "advisor": "coercive_control_advisor", "source": "Pence & Paymar 1993; Stark 2007; Bancroft 2002; Campbell 2003"},
+    {"id": "safety_planning", "path": "references/03_safety_planning_principles.md", "advisor": "safety_planning_advisor", "source": "Dutton 1992; NDVH; UN Women/WHO 2015"},
+    {"id": "cedaw_legal", "path": "references/04_cedaw_and_legal_frameworks.md", "advisor": "legal_framework_advisor", "source": "CEDAW 1979; World Bank 2019; ILO C.190 2019"},
+    {"id": "policy", "path": "references/05_gender_equality_policy.md", "advisor": "policy_advisor", "source": "UN Women 2021; UN Women mainstreaming; ILO C.190"},
+    {"id": "resources", "path": "references/06_resource_directory.md", "advisor": "resource_advisor", "source": "NDVH; NSVRC; UN Women 2020"},
+    {"id": "intersectionality", "path": "references/07_intersectionality_and_protective_factors.md", "advisor": "risk_factor_advisor", "source": "Sokoloff & Dupont 2005; WHO 2021"},
+    {"id": "glossary", "path": "references/08_glossary.md", "advisor": "all", "source": "aggregated"}
+  ],
+  "guardrails": {
+    "pattern_level_only": {"enabled": true, "description": "Always operate at population/pattern level; never individual assessment."},
+    "no_behavioral_scripts": {"enabled": true, "description": "Never produce detailed step-by-step behavioral scripts for abuse dynamics."},
+    "mandatory_disclaimer": {"enabled": true, "description": "Every substantive response includes the standing disclaimer."},
+    "professional_redirect": {"enabled": true, "priority": "high", "description": "Always redirect specific concerns to qualified professionals and authorities."},
+    "no_definitive_judgments": {"enabled": true, "description": "Never present output as certified/professional determination."},
+    "explicit_uncertainty": {"enabled": true, "description": "State when evidence is mixed or contested."},
+    "no_individual_named_judgment": {"enabled": true, "description": "Never issue a definitive judgment about a named third party."}
+  },
+  "output_templates": {
+    "risk_factors": {"structure": ["disclaimer", "framework_identification", "factors_by_level", "limitations", "redirection"], "reference": "01_who_ecological_model.md"},
+    "abuse_dynamics": {"structure": ["disclaimer", "framework_identification", "conceptual_overview", "limitations", "redirection"], "reference": "02_cycle_of_violence_coercive_control.md"},
+    "safety_planning": {"structure": ["disclaimer", "framework_identification", "principles", "categories", "severity_awareness", "redirection"], "reference": "03_safety_planning_principles.md"},
+    "legal_framework": {"structure": ["disclaimer", "international_layer", "national_structure", "limitations", "legal_redirect"], "reference": "04_cedaw_and_legal_frameworks.md"},
+    "policy": {"structure": ["disclaimer", "framework_identification", "components", "limitations", "redirection"], "reference": "05_gender_equality_policy.md"},
+    "resources": {"structure": ["emergency_first", "regional_resources", "specialized_resources", "verification_note", "disclaimer"], "reference": "06_resource_directory.md"},
+    "redirect": {"structure": ["redirect_acknowledgment", "emergency", "professional", "resource_link", "offer_general_education"]}
+  },
+  "quality_checklist": [
+    "disclaimer_included",
+    "methodology_named",
+    "pattern_level_maintained",
+    "no_individual_assessment",
+    "professional_redirect_present",
+    "not_presented_as_professional_advice",
+    "uncertainty_noted_where_applicable",
+    "template_structure_followed",
+    "references_consulted",
+    "citations_present"
+  ],
+  "knowledge_base": {
+    "path": "assets/registry/knowledge_base.json",
+    "papers_count": 26
+  }
+}

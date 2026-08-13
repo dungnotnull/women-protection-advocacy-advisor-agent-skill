@@ -1,0 +1,52 @@
+[
+  {
+    "name": "pre_invoke",
+    "phase": "pre_invoke",
+    "order": 10,
+    "description": "Validate the incoming request envelope against skill_input.schema.json, run the safety_gate, and decide whether to proceed or short-circuit to a redirect response.",
+    "handler": "hooks.pre_invoke",
+    "parameters": {"type": "object", "properties": {"request": {"type": "object"}, "config": {"type": "object"}}},
+    "returns": {"type": "object", "properties": {"should_proceed": {"type": "boolean"}, "safety": {"type": "object"}, "validated_request": {"type": "object"}}},
+    "can_block": true
+  },
+  {
+    "name": "on_route",
+    "phase": "on_route",
+    "order": 20,
+    "description": "Run the chain-of-thought router, select sub-advisor(s), record the routing decision in state, and emit a methodology_selected event.",
+    "handler": "hooks.on_route",
+    "parameters": {"type": "object", "properties": {"request": {"type": "object"}, "config": {"type": "object"}}},
+    "returns": {"type": "object", "properties": {"advisors": {"type": "array"}, "scores": {"type": "object"}, "fallback_used": {"type": "boolean"}}},
+    "can_block": false
+  },
+  {
+    "name": "on_tool_call",
+    "phase": "on_tool_call",
+    "order": 30,
+    "description": "Wrap each tool invocation: resolve the handler from the registry, enforce parameter types, capture structured events, and handle tool-level errors gracefully.",
+    "handler": "hooks.on_tool_call",
+    "parameters": {"type": "object", "properties": {"tool_name": {"type": "string"}, "params": {"type": "object"}, "config": {"type": "object"}}},
+    "returns": {"type": "object", "properties": {"result": {"type": "object"}, "event": {"type": "object"}, "error": {"type": ["string","null"]}}},
+    "can_block": false
+  },
+  {
+    "name": "post_invoke",
+    "phase": "post_invoke",
+    "order": 40,
+    "description": "Apply the disclaimer injector, run the quality checklist against the assembled response, and validate the final output against skill_output.schema.json.",
+    "handler": "hooks.post_invoke",
+    "parameters": {"type": "object", "properties": {"draft_response": {"type": "object"}, "config": {"type": "object"}}},
+    "returns": {"type": "object", "properties": {"response": {"type": "object"}, "quality_check": {"type": "object"}, "valid": {"type": "boolean"}}},
+    "can_block": false
+  },
+  {
+    "name": "on_error",
+    "phase": "on_error",
+    "order": 50,
+    "description": "Graceful fallback for any unhandled exception: emit an error event, build a safe redirect response that preserves all guardrails, and never surface a raw error to the user.",
+    "handler": "hooks.on_error",
+    "parameters": {"type": "object", "properties": {"error": {"type": "object"}, "request": {"type": "object"}, "config": {"type": "object"}}},
+    "returns": {"type": "object", "properties": {"response": {"type": "object"}, "event": {"type": "object"}}},
+    "can_block": true
+  }
+]

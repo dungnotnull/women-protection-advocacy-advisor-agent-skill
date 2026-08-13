@@ -1,0 +1,16 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://women-protection-advisor.local/schemas/tool.schema.json",
+  "title": "Tool Definition",
+  "type": "object",
+  "required": ["name", "description", "handler", "parameters", "returns"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {"type": "string", "pattern": "^[a-z_]+$"},
+    "description": {"type": "string"},
+    "handler": {"type": "string", "description": "Dotted path to the Python callable in scripts/lib/tools.py, e.g. tools.grounding_retrieval"},
+    "lifecycle": {"type": "string", "enum": ["pre", "intra", "post", "error"]},
+    "parameters": {"type": "object", "description": "JSON Schema fragment describing input parameters"},
+    "returns": {"type": "object", "description": "JSON Schema fragment describing the return shape"}
+  }
+}

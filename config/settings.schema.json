@@ -1,0 +1,129 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://women-protection-advisor.local/schemas/settings.schema.json",
+  "title": "Women's Protection Advisor Settings Schema",
+  "description": "Validation schema for config/config.yaml (loaded as JSON by the engine).",
+  "type": "object",
+  "required": ["skill", "registry", "router", "hooks", "tools", "guardrails", "output_templates", "quality_checklist"],
+  "additionalProperties": true,
+  "properties": {
+    "skill": {
+      "type": "object",
+      "required": ["name", "version", "description", "type", "domain", "safety_level", "requires_disclaimer"],
+      "properties": {
+        "name": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+        "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+        "description": {"type": "string", "minLength": 50, "maxLength": 400},
+        "type": {"type": "string", "enum": ["educational", "advisory", "operational"]},
+        "domain": {"type": "string", "enum": ["women-protection", "gender-equality", "family-law", "health"]},
+        "safety_level": {"type": "string", "enum": ["low", "medium", "high", "critical"]},
+        "requires_disclaimer": {"type": "boolean"}
+      }
+    },
+    "registry": {
+      "type": "object",
+      "required": ["skill_registry", "sub_advisors", "tools", "hooks", "references_index"],
+      "properties": {
+        "skill_registry": {"type": "string"},
+        "sub_advisors": {"type": "string"},
+        "tools": {"type": "string"},
+        "hooks": {"type": "string"},
+        "references_index": {"type": "string"},
+        "knowledge_base": {"type": "string"}
+      }
+    },
+    "schemas": {
+      "type": "object",
+      "properties": {
+        "skill_registry": {"type": "string"},
+        "sub_advisor": {"type": "string"},
+        "tool": {"type": "string"},
+        "hook": {"type": "string"},
+        "skill_input": {"type": "string"},
+        "skill_output": {"type": "string"},
+        "knowledge_base": {"type": "string"}
+      }
+    },
+    "router": {
+      "type": "object",
+      "required": ["mode", "min_confidence", "fallback_advisor"],
+      "properties": {
+        "mode": {"type": "string", "enum": ["cot_keyword", "llm"]},
+        "min_confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "multi_advisor_threshold": {"type": "number", "minimum": 0, "maximum": 1},
+        "max_advisors": {"type": "integer", "minimum": 1, "maximum": 5},
+        "fallback_advisor": {"type": "string"},
+        "always_run_advisors": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "hooks": {
+      "type": "object",
+      "required": ["order"],
+      "properties": {
+        "order": {"type": "array", "items": {"type": "string"}},
+        "emit_events": {"type": "boolean"},
+        "event_log_path": {"type": "string"}
+      }
+    },
+    "tools": {
+      "type": "object",
+      "properties": {
+        "grounding_retrieval": {"type": "object"},
+        "context_window_manager": {"type": "object"},
+        "safety_gate": {"type": "object"},
+        "disclaimer_injector": {"type": "object"},
+        "escalation_router": {"type": "object"},
+        "knowledge_grounding": {"type": "object"}
+      }
+    },
+    "guardrails": {
+      "type": "object",
+      "required": ["pattern_level_only", "mandatory_disclaimer", "professional_redirect"],
+      "patternProperties": {
+        "^[a-z_]+$": {
+          "type": "object",
+          "required": ["enabled"],
+          "properties": {
+            "enabled": {"type": "boolean"},
+            "description": {"type": "string"},
+            "priority": {"type": "string", "enum": ["low", "medium", "high"]}
+          }
+        }
+      }
+    },
+    "output_templates": {
+      "type": "object",
+      "patternProperties": {
+        "^[a-z_]+$": {
+          "type": "object",
+          "required": ["structure"],
+          "properties": {
+            "structure": {"type": "array", "items": {"type": "string"}},
+            "reference": {"type": "string"}
+          }
+        }
+      }
+    },
+    "quality_checklist": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "logging": {
+      "type": "object",
+      "properties": {
+        "level": {"type": "string", "enum": ["DEBUG", "INFO", "WARNING", "ERROR"]},
+        "structured": {"type": "boolean"},
+        "log_path": {"type": "string"},
+        "rotate_bytes": {"type": "integer"},
+        "backup_count": {"type": "integer"}
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "created": {"type": "string"},
+        "last_updated": {"type": "string"},
+        "status": {"type": "string", "enum": ["development", "testing", "production-ready", "deprecated"]},
+        "completeness": {"type": "string", "pattern": "^\\d+%$"},
+        "testing_status": {"type": "string", "enum": ["pending", "in-progress", "completed", "failed"]}
+      }
+    }
+  }
+}

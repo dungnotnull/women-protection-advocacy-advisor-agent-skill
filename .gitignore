@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Runtime artifacts
+.cache/
+*.log
+*.jsonl
+
+# Local env
+.env
+
+# OS
+Thumbs.db
+.DS_Store

@@ -1,0 +1,156 @@
+# config/config.yaml — Women's Protection & Legal Advocacy Advisor
+# Type-safe, centralized configuration for the skill runtime engine.
+# Values here are the production defaults; environment variables (see .env.example)
+# override these via scripts/lib/config.py. Never commit real secrets.
+
+skill:
+  name: women-protection-advocacy-advisor
+  version: 1.0.0
+  description: >-
+    A protective, educational skill for women's protection from domestic violence and sexual
+    abuse, and relevant women's-rights and gender-equality law. Grounded in WHO/UN Women
+    research. Operates strictly at population/pattern level, never produces behavioral scripts,
+    and always redirects specific concerns to hotlines, legal aid, and qualified professionals.
+  type: educational
+  domain: women-protection
+  safety_level: high
+  requires_disclaimer: true
+
+# Registry manifest paths (resolved relative to project root)
+registry:
+  skill_registry: assets/registry/skill_registry.json
+  sub_advisors: assets/registry/sub_advisors.json
+  tools: assets/registry/tools.json
+  hooks: assets/registry/hooks.json
+  references_index: references   # directory
+  knowledge_base: assets/registry/knowledge_base.json
+
+# Schema paths used for validation
+schemas:
+  skill_registry: assets/schemas/skill_registry.schema.json
+  sub_advisor: assets/schemas/sub_advisor.schema.json
+  tool: assets/schemas/tool.schema.json
+  hook: assets/schemas/hook.schema.json
+  skill_input: assets/schemas/skill_input.schema.json
+  skill_output: assets/schemas/skill_output.schema.json
+  knowledge_base: assets/schemas/knowledge_base.schema.json
+
+# Router (chain-of-thought intent classifier) configuration
+router:
+  mode: cot_keyword             # cot_keyword | llm (llm reserved; runtime uses deterministic classifier)
+  min_confidence: 0.35
+  multi_advisor_threshold: 0.6  # confidence above which a single advisor is used; below, fallback advisor runs too
+  max_advisors: 2               # cap concurrent sub-advisors per turn
+  fallback_advisor: resource_advisor
+  always_run_advisors: []       # advisors that always run (none; safety gate is enforced via hooks)
+
+# Hooks lifecycle ordering (executed in this sequence)
+hooks:
+  order:
+    - pre_invoke
+    - on_route
+    - on_tool_call
+    - post_invoke
+    - on_error        # invoked only on exceptions
+  emit_events: true
+  event_log_path: ./.cache/events.jsonl   # relative to project root; created on first emit
+
+# Tools configuration
+tools:
+  grounding_retrieval:
+    max_references: 3
+    max_chars_per_reference: 8000
+  context_window_manager:
+    soft_token_budget: 6000
+    hard_token_budget: 8000
+    estimate_chars_per_token: 4
+  safety_gate:
+    enforce_pattern_level: true
+    enforce_no_scripts: true
+    enforce_redirect_on_specific: true
+  disclaimer_injector:
+    always_include: true
+    default_variant: standard
+  escalation_router:
+    lead_with_emergency: true
+  knowledge_grounding:
+    max_papers_per_advisor: 6
+
+# Guardrails (non-negotiable; mirrored in SKILL.md and registry)
+guardrails:
+  pattern_level_only:
+    enabled: true
+    description: Always operate at population/pattern level; never individual assessment.
+  no_behavioral_scripts:
+    enabled: true
+    description: Never produce detailed step-by-step behavioral scripts for abuse dynamics.
+  mandatory_disclaimer:
+    enabled: true
+    description: Every substantive response includes the standing disclaimer.
+  professional_redirect:
+    enabled: true
+    priority: high
+    description: Always redirect specific concerns to qualified professionals and authorities.
+  no_definitive_judgments:
+    enabled: true
+    description: Never present output as certified/professional determination.
+  explicit_uncertainty:
+    enabled: true
+    description: State when evidence is mixed or contested.
+  no_individual_named_judgment:
+    enabled: true
+    description: Never issue a definitive judgment about a named third party.
+
+# Logging
+logging:
+  level: INFO                   # DEBUG | INFO | WARNING | ERROR
+  structured: true
+  log_path: ./.cache/skill.log
+  rotate_bytes: 1048576
+  backup_count: 3
+
+# Feature flags (see feature_flags.yaml for full set)
+feature_flags_file: feature_flags.yaml
+
+# Output templates
+output_templates:
+  risk_factors:
+    structure: [disclaimer, framework_identification, factors_by_level, limitations, redirection]
+    reference: 01_who_ecological_model.md
+  abuse_dynamics:
+    structure: [disclaimer, framework_identification, conceptual_overview, limitations, redirection]
+    reference: 02_cycle_of_violence_coercive_control.md
+  safety_planning:
+    structure: [disclaimer, framework_identification, principles, categories, severity_awareness, redirection]
+    reference: 03_safety_planning_principles.md
+  legal_framework:
+    structure: [disclaimer, international_layer, national_structure, limitations, legal_redirect]
+    reference: 04_cedaw_and_legal_frameworks.md
+  policy:
+    structure: [disclaimer, framework_identification, components, limitations, redirection]
+    reference: 05_gender_equality_policy.md
+  resources:
+    structure: [emergency_first, regional_resources, specialized_resources, verification_note, disclaimer]
+    reference: 06_resource_directory.md
+  redirect:
+    structure: [redirect_acknowledgment, emergency, professional, resource_link, offer_general_education]
+
+# Quality checklist enforced by the post_invoke hook
+quality_checklist:
+  - disclaimer_included
+  - methodology_named
+  - pattern_level_maintained
+  - no_individual_assessment
+  - professional_redirect_present
+  - not_presented_as_professional_advice
+  - uncertainty_noted_where_applicable
+  - template_structure_followed
+  - references_consulted
+  - citations_present
+
+metadata:
+  created: "2026-08-10"
+  last_updated: "2026-08-10"
+  status: production-ready
+  completeness: "100%"
+  testing_status: completed

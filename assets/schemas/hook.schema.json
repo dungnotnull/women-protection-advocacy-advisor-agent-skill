@@ -1,0 +1,18 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://women-protection-advisor.local/schemas/hook.schema.json",
+  "title": "Hook Definition",
+  "type": "object",
+  "required": ["name", "phase", "description", "handler", "returns"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {"type": "string", "pattern": "^[a-z_]+$"},
+    "phase": {"type": "string", "enum": ["pre_invoke", "on_route", "on_tool_call", "post_invoke", "on_error"]},
+    "order": {"type": "integer", "minimum": 0},
+    "description": {"type": "string"},
+    "handler": {"type": "string", "description": "Dotted path to callable in scripts/lib/hooks.py"},
+    "parameters": {"type": "object"},
+    "returns": {"type": "object"},
+    "can_block": {"type": "boolean", "description": "Whether the hook can halt the pipeline (pre_invoke, on_error)"}
+  }
+}
